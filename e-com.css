@@ -1,0 +1,186 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+  background-color: #1c1b1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, "Segoe UI", "Helvetica Neue", sans-serif;
+  overflow: hidden;
+}
+
+#section-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #1c1b1a;
+}
+.loader-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spinning-arc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation: revolveArc 1.2s linear infinite;
+}
+.spinning-arc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #e8cf7a 0deg 20deg,#f3de8a 22deg 50deg,
+   #f7e59c 55deg 85deg, #fcefb5 88deg 110deg, #ffe8a3 115deg 130deg, transparent 135deg 360deg);
+  mask: radial-gradient(circle at center, transparent 62%, black 65%);
+  -webkit-mask: radial-gradient(circle at center, transparent 62%, black 65%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(236, 204, 104, 0.6));
+}
+.spinning-arc::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+     from 180deg,
+     transparent 0deg 200deg,
+     rgba(245, 220, 130, 0.5) 210deg 260deg,
+     transparent 265deg 360deg
+  );
+  mask: radial-gradient(circle at center, transparent 68%, black 70%);
+  -webkit-mask: radial-gradient(circle at center, transparent 68%, black 70%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+.center-logo {
+  position: relative;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  z-index: 10;
+  background-color: #1c1b1a;
+  box-shadow:0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(232, 207, 122, 0.25);
+  transition: box-shadow 0.2s ease;
+  animation: gentleBreathing 2.5s ease-in-out infinite;
+}
+@keyframes gentleBreathing {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.5),
+      0 0 0 3px rgba(232, 207, 122, 0.2);
+  }
+  50% {
+    transform: scale(0.98);
+    box-shadow:
+      0 6px 22px rgba(0, 0, 0, 0.45),
+      0 0 0 4px rgba(245, 220, 130, 0.4);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.5),
+      0 0 0 3px rgba(232, 207, 122, 0.2);
+  }
+}
+@keyframes revolveArc {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 550px) {
+  .loader-wrapper {
+    width: 190px;
+    height: 190px;
+  }
+  .center-logo {
+    width: 130px;
+    height: 130px;
+  }
+  .spinning-arc::before {
+    mask: radial-gradient(circle at center, transparent 58%, black 62%);
+    -webkit-mask: radial-gradient(circle at center, transparent 58%, black 62%);
+  }
+}
+body {
+  background: radial-gradient(circle at center, #242220 0%, #1c1b1a 100%);
+}
+.loader-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 207, 122, 0.08) 0%,
+    transparent 50%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+.spinning-arc::before {
+  background: conic-gradient(
+    from 0deg,
+    #f2de9c 0deg 15deg,
+    #fce8b2 18deg 38deg,
+    #ffefc0 42deg 70deg,
+    #fbe6a8 75deg 98deg,
+    #f0d87c 102deg 120deg,
+    #e9cd6a 124deg 135deg,
+    transparent 140deg 360deg
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinning-arc {
+    animation: revolveArc 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+.spinning-arc::before {
+  background: conic-gradient(
+    from 0deg,
+    #ebd58b 0deg 18deg,
+    #faebae 20deg 48deg,
+    #fff0c0 52deg 80deg,
+    #f7e19b 84deg 110deg,
+    #edd47a 114deg 132deg,
+    #e5c861 136deg 148deg,
+    transparent 152deg 360deg
+  );
+}
+.spinning-arc {
+  filter: drop-shadow(0 0 2px rgba(245, 215, 100, 0.5));
+}
+.center-logo {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}

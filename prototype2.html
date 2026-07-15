@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Arena - Premium Tech Store</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM VARIABLES (Your exact palette + luxury extensions)
+           ========================================================================== */
+        :root {
+            --bg-main: #0c101a;       /* Deep slate background */
+            --bg-sidebar: #0f1524;    /* Sidebar anchor color */
+            --bg-card: #161c2d;       /* Premium card surface elevation */
+            --accent-blue: #3b82f6;   /* Electric Log-In Blue */
+            --accent-purple: #7c3aed; /* Vibrant Royal Purple */
+            --accent-glow: rgba(124, 58, 237, 0.3);
+            
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            
+            --sidebar-width: 260px;
+            --header-height: 80px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           2. GLOBAL RESETS & BASE LAYOUT
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar for Luxury Experience */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-card);
+            border-radius: 4px;
+            border: 2px solid var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-purple);
+        }
+
+        /* ==========================================================================
+           3. SIDEBAR NAVIGATION
+           ========================================================================== */
+        aside {
+            width: var(--sidebar-width);
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover, .nav-links li.active a {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.04);
+            transform: translateX(4px);
+        }
+
+        .nav-links li.active a {
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        /* ==========================================================================
+           4. MAIN CONTENT CONTAINER & HEADER
+           ========================================================================== */
+        main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2rem 3rem;
+            max-width: 1600px;
+        }
+
+        header {
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            background-color: var(--bg-sidebar);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .auth-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: none;
+        }
+
+        .btn-login {
+            background-color: var(--accent-blue);
+            color: var(--text-main);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #6d28d9, var(--accent-purple));
+            color: var(--text-main);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        /* ==========================================================================
+           5. CINEMATIC ASYMMETRIC HERO BLOCK
+           ========================================================================== */
+        .hero-stage {
+            background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 60%), 
+                        linear-gradient(135deg, var(--bg-sidebar) 0%, var(--bg-main) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Floating Animation placeholder for high-end assets */
+        .hero-asset-placeholder {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-asset-placeholder::before {
+            content: 'PREMIUM DROP ASSET';
+            position: absolute;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* ==========================================================================
+           6. SECTION WRAPPERS & HYBRID FEATURE CARDS
+           ========================================================================== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-split-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(124, 58, 237, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(124, 58, 237, 0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           7. ENTERPRISE PRODUCT CATALOG GRID
+           ========================================================================== */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-sidebar);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            background-color: var(--bg-card);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(255,255,255,0.06);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-media {
+            height: 220px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.03));
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .product-rating {
+            font-size: 0.85rem;
+            color: #fbbf24; /* Premium gold star accents */
+            margin-top: 0.25rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-add-cart {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .btn-add-cart {
+            background-color: var(--accent-purple);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="logo-area">
+            <div class="logo-icon"></div>
+            <div class="logo-text">Nexora</div>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#">Collections</a></li>
+            <li><a href="#">Top Trending</a></li>
+            <li><a href="#">Tech Categories</a></li>
+            <li><a href="#">My Vault</a></li>
+            <li><a href="#">Community & Support</a></li>
+            <li><a href="#">Wishlist</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <header>
+            <div class="search-bar">
+                <input type="text" placeholder="Search premium hardware, drops...">
+            </div>
+            <div class="auth-actions">
+                <button class="btn btn-login">Log In</button>
+                <button class="btn btn-signup">Sign Up</button>
+            </div>
+        </header>
+
+        <section class="hero-stage">
+            <div class="hero-content">
+                <h1>Welcome To Nexora Arena</h1>
+                <p>Explore elite ecosystem products and luxury, highly-curated premium drops engineered for absolute hardware performance.</p>
+                <button class="btn btn-signup" style="padding: 0.9rem 2.2rem;">Explore Dynamic Drops</button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-asset-placeholder"></div>
+            </div>
+        </section>
+
+        <div class="section-header">
+            <div class="section-title">🔥 Top Collection Structural Showcase</div>
+        </div>
+        <section class="feature-split-grid">
+            <div class="feature-card">
+                <div>
+                    <h3>Aura Pro Ecosystem</h3>
+                    <p>Experience custom spatial sound arrays dynamic tracking engineering modules.</p>
+                </div>
+                <div style="color: var(--accent-blue); font-weight: 600; font-size: 0.9rem;">View Series Layout →</div>
+            </div>
+            <div class="feature-card" style="background: linear-gradient(135deg, #1e1b4b, var(--bg-card));">
+                <div>
+                    <h3>Smart Matrix Sync</h3>
+                    <p>Cross-device hardware telemetry.</p>
+                </div>
+                <div style="color: var(--accent-purple); font-weight: 600; font-size: 0.9rem;">Configure Master Set →</div>
+            </div>
+        </section>
+
+        <div class="section-header">
+            <div class="section-title">⚡ Hot Gadgets Master Collection</div>
+        </div>
+        <section class="catalog-grid">
+            <div class="product-card">
+                <span class="badge">Trending</span>
+                <div class="product-media">Premium Asset Display</div>
+                <div class="product-title">HyperX Pulse Alpha</div>
+                <div class="product-rating">★ 4.9 <span style="color: var(--text-dim);">(182)</span></div>
+                <div class="product-meta">
+                    <div class="product-price">$150.00</div>
+                    <button class="btn-add-cart">+</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="badge" style="color: var(--accent-blue);">Exclusive</span>
+                <div class="product-media">Premium Asset Display</div>
+                <div class="product-title">Nexora Chrono Watch</div>
+                <div class="product-rating">★ 4.8 <span style="color: var(--text-dim);">(94)</span></div>
+                <div class="product-meta">
+                    <div class="product-price">$299.00</div>
+                    <button class="btn-add-cart">+</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="badge">Top Tier</span>
+                <div class="product-media">Premium Asset Display</div>
+                <div class="product-title">Matrix MagSafe Station</div>
+                <div class="product-rating">★ 5.0 <span style="color: var(--text-dim);">(310)</span></div>
+                <div class="product-meta">
+                    <div class="product-price">$89.00</div>
+                    <button class="btn-add-cart">+</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="badge">New Release</span>
+                <div class="product-media">Premium Asset Display</div>
+                <div class="product-title">Aerox Ultimate Mouse</div>
+                <div class="product-rating">★ 4.7 <span style="color: var(--text-dim);">(56)</span></div>
+                <div class="product-meta">
+                    <div class="product-price">$120.00</div>
+                    <button class="btn-add-cart">+</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

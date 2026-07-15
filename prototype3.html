@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sticky header</title>
+</head>
+<body>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f3ee; /* warm neutral background */
+            min-height: 250vh;   /* plenty of scroll space */
+            padding-top: 0;
+        }
+
+        /* ---------- STICKY HEADER ---------- */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+
+            /* 
+                BASE COLOR: "paper of the beach" – 
+                warm, slightly sandy, like sun-bleached driftwood.
+                Not pure white, not cream – beach paper.
+            */
+            background-color: #e8e0d5;   /* beach-paper base */
+            color: #2c2a27;
+
+            /* smooth transition for both bg & shadow */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(180, 170, 155, 0.15);
+        }
+
+        /* 
+            SCROLLED STATE: pure white background.
+            Clean, bright – exactly as you asked.
+        */
+        .sticky-header.scrolled {
+            background-color: #ffffff !important; /* pure white */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+            border-bottom-color: rgba(200, 190, 180, 0.2);
+        }
+
+        /* ---------- LOGO / BRAND ---------- */
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .logo-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .logo-text {
+            background: rgba(255, 248, 235, 0.3);
+            padding: 0.1rem 0.8rem 0.1rem 0.2rem;
+            border-radius: 40px;
+        }
+
+        /* ---------- NAV LINKS ---------- */
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            font-size: 1.05rem;
+            font-weight: 450;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            padding: 0.3rem 0.1rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #b0a28f;
+        }
+
+        /* ---------- SCROLL INDICATOR (optional but helpful) ---------- */
+        .scroll-status {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(30, 30, 28, 0.7);
+            color: #f0ebe4;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            z-index: 999;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 700px) {
+            .sticky-header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+            }
+            .logo {
+                font-size: 1.5rem;
+                justify-content: center;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1.5rem;
+                font-size: 0.95rem;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .sticky-header {
+                padding: 0.8rem 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .scroll-status {
+                bottom: 1rem;
+                right: 1rem;
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+            }
+        }
+
+        /* ---------- HERO / CONTENT (demo) ---------- */
+        .hero {
+            padding: 4rem 2rem 2rem;
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            color: #3a3632;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #4f4a44;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        .card {
+            background: #fcf8f3;
+            padding: 2rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e5ddd4;
+        }
+        .card h3 {
+            font-weight: 400;
+            color: #3b3732;
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d6cdc0, transparent);
+            margin: 3rem 0;
+        }
+    </style>
+<body>
+
+    <!-- ========== STICKY HEADER ========== -->
+    <header class="sticky-header" id="stickyHeader">
+        <div class="logo">
+            <span class="logo-icon">🌊</span>
+            <span class="logo-text">beach·paper</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">home</a></li>
+            <li><a href="#">voice</a></li>
+            <li><a href="#">dance</a></li>
+            <li><a href="#">sticky</a></li>
+        </ul>
+    </header>
+
+    <!-- ========== PAGE CONTENT ========== -->
+    <main>
+        <section class="hero">
+            <h1>scroll &amp; watch</h1>
+            <p>
+                <strong>Beach‑paper</strong> when at top &nbsp;·&nbsp; 
+                <strong>pure white</strong> when scrolled.<br />
+                Responsive, smooth, and clean JavaScript.
+            </p>
+
+            <div class="card-grid">
+                <div class="card"><h3>🌾 drift</h3><p style="margin-top:0.5rem;font-size:0.9rem;color:#5e554b;">sandy base</p></div>
+                <div class="card"><h3>☀️ light</h3><p style="margin-top:0.5rem;font-size:0.9rem;color:#5e554b;">pure white</p></div>
+                <div class="card"><h3>🌀 scroll</h3><p style="margin-top:0.5rem;font-size:0.9rem;color:#5e554b;">triggers change</p></div>
+            </div>
+
+            <div class="divider"></div>
+            <p style="font-size:0.95rem;color:#6b6259;">
+                ↓ scroll down to see the header turn pure white ↓
+            </p>
+            <div style="height:120vh;"></div> <!-- extra scroll space -->
+        </section>
+    </main>
+
+    <!-- ========== SCROLL STATUS (debug / visual) ========== -->
+    <div class="scroll-status" id="scrollStatus">🔹 beach</div>
+
+</body>
+<script>
+   // Minimal working version
+const header = document.getElementById('stickyHeader');
+const statusBadge = document.getElementById('scrollStatus');
+
+function handleScroll() {
+    const scrolled = window.scrollY > 20;
+    header.classList.toggle('scrolled', scrolled);
+    // statusBadge.textContent = scrolled ? '⬜ purewhite' : '';
+}
+
+window.addEventListener('scroll', handleScroll);
+handleScroll(); // Run once on load
+</script>
+</html>

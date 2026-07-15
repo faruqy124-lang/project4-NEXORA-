@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="nexora_admiin.css" />
+    <link rel="stylesheet" href="noxora.css" />
+    <link rel="icon" href="icon/N.png" />
+    <!-- <link rel="stylesheet" href="e-com.css"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noxara</title>
+  </head>
+  <body>
+    <header>
+      <div id="header">
+        <div class="logo-setting">
+          <img class="logo" src="icon/N.png" alt="logo" />
+          <a>NEXORA</a>
+        </div>
+        <div class="input-setting">
+          <div class="input-section">
+            <input
+              class
+              type="text"
+              placeholder="Admin search products,collections....."
+            />
+            <img
+              class="icon_product_search"
+              src="icon/search_icon.jpg.png"
+              alt="search"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+    <section>
+      <nav id="nav_bar">
+        <div id="section_pages">
+          <div class="section_pages_div active">Dashboard</div>
+          <div class="section_pages_div">Top trending</div>
+          <div class="section_pages_div">Tech Categories</div>
+          <div class="section_pages_div">My vault</div>
+          <div class="section_pages_div">Community & Support</div>
+          <div class="section_pages_div">wishlist</div>
+          <div class="section_pages_div">Settings</div>
+        </div>
+      </nav>
+    </section>
+    <section id="product-display">
+      <div class="product-box-setting">
+        <div class="product-container">
+          <div class="welcome_title">welcome to nexora arena</div>
+          <div class="context_setting">
+            <div class="product_described">
+              Explore trending product and excludive Premium drops
+            </div>
+            <button class="explore_button">Explore</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="content_section">
+      <div id="content">
+        <div class="top_title">🔥 Top Collection Structural Showcase</div>
+
+        <div id="card_setting">
+          <div class="card_minimal items_product">
+            <div style="padding: 30px; margin-top: 30px">
+              <div class="card_title">Aura Pro Ecosystem</div>
+              <div class="card_sub">
+                Experience custom spatial sound arrays dynamic tracking
+                engineering modules.
+              </div>
+              <div><button class="explore_button">Explore</button></div>
+            </div>
+          </div>
+
+          <div class="card_minimal items_product">
+            <div style="padding: 30px; margin-top: 30px">
+              <div class="card_title">Smart Matrix Sync</div>
+              <div class="card_sub">Cross-device hardware telemetry.</div>
+              <div><button class="explore_button">Explore</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="top_title">⚡ Add product to NEXORA(collectios)</div>
+        <div id="add_product-section">
+          <div class="product_setting">
+            <div class="drag_drop_section">
+              <img class="drag_drop" src="icon/drag_and_drop.png" alt="Drag" />
+              <input type="file" id="fileInput" style="opacity: 0" />
+            </div>
+            <div class="input_Section_Setting-admin">
+              <div>
+                <div
+                  style="font-size: 20px; padding: 10px; margin-bottom: none"
+                  class="top_title"
+                >
+                  name of the product:
+                </div>
+                <input
+                  class="input-product_name"
+                  id="name_product-id"
+                  type="text"
+                  placeholder="Input the product name "
+                />
+              </div>
+              <div>
+                <div
+                  style="font-size: 20px; padding: 10px; margin-bottom: none"
+                  class="top_title"
+                >
+                  input rating (fake):
+                </div>
+                <input
+                  class="input-product_name ranking_product-id"
+                  type="text"
+                  placeholder="Input rating "
+                />
+              </div>
+              <div>
+                <div
+                  style="font-size: 20px; padding: 10px; margin-bottom: none"
+                  class="top_title"
+                >
+                  Input price $:
+                </div>
+                <input
+                  class="input-product_name price_input-id"
+                  type="text"
+                  placeholder="Input prices"
+                />
+              </div>
+              <div>
+                <div
+                  style="font-size: 20px; padding: 10px; margin-bottom: none"
+                  class="top_title"
+                >
+                  product info:
+                </div>
+                <input
+                  class="input-product_name product-info"
+                  type="text"
+                  placeholder="Input product info "
+                />
+              </div>
+              <div>
+                <div
+                  style="font-size: 20px; padding: 10px; margin-bottom: none"
+                  class="top_title"
+                >
+                  (Null):
+                </div>
+                <input
+                  class="input-product_name null-id"
+                  type="file"
+                  placeholder="Input the product name "
+                />
+              </div>
+            </div>
+          </div>
+          <div class="div_add_product_admin">
+            <button class="add_product_admin" onclick="input_id()">
+              sumbit
+            </button>
+          </div>
+        </div>
+        <div class="view"></div>
+        <div class="product"></div>
+      </div>
+    </section>
+  </body>
+  <script src="noxora.js"></script>
+  <script src="nexora_admiin.js"></script>
+</html>
