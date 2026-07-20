@@ -225,9 +225,9 @@ items.forEach((collection, index) => {
                 >
                 <div class="add_price translate">
                 
-                  <button>
+                  <button class="add_to_cart" data-cart-id="${collection.id}">
                   <div><img class="cart_img" src="icon/cart-large-minimalistic-svgrepo-com-removebg-preview.png" alt="shopping"/> </div>
-                  <p class="content_topic" style ="color:white">add product </p></button>
+                  <p class="content_topic" style ="color:white"  >add product </p></button>
                 </div>
                 <button class="fava_setting translate" data-product-id="${collection.id}"><img class="icon_menu2" src="icon/favourite-svgrepo-com.svg" alt=""></button>
               </div>
@@ -386,7 +386,7 @@ document.querySelectorAll(".fava_setting").forEach((button) => {
       this.classList.remove("is-favorite");
     }
     const productId = this.dataset.productId;
-    console.log(productId);
+
     let product = items.find((item) => item.id == productId);
     if (!product) return;
 
@@ -451,12 +451,13 @@ function display_fav() {
         `;
   });
 
-  if (displayFAvorite) {
-    displayFAvorite.innerHTML = favoriteHTML;
-  }
+
   if (favorite.length === 0) {
     displayFAvorite.innerHTML += `<div> No Product is added yet</div>`;
     return;
+  }
+  if (displayFAvorite) {
+    displayFAvorite.innerHTML = favoriteHTML;
   }
 }
 display_fav();
@@ -469,3 +470,47 @@ function count_item() {
   // console.log(count_item());
 }
 count_item();
+
+//ADDING PRODUCT TO THE CART----|
+document.querySelectorAll(".add_to_cart").forEach((button) => {
+  button.addEventListener("click", function (e) {
+    e.preventDefault();
+    const cartID = this.dataset.cartId;
+    console.log(cartID);
+    let cart = items.find((item) => item.id == cartID);
+
+    cartProduct = JSON.parse(localStorage.getItem("cartProduct")) || [];
+    existingItem = cartProduct.findIndex((item) => item.id == cartID);
+
+    if (existingItem !== -1) {
+      cartProduct.splice(existingItem, 1);
+    } else {
+      cartProduct.push({
+        id: cart.id,
+        name: cart.name,
+        narratives: cart.narrative,
+        Image: cart.Image,
+        price: cart.price,
+        rate: cart.rating.rates,
+        number: cart.rating.Number,
+      });
+    }
+    let cartJSON = JSON.stringify(cartProduct);
+    localStorage.setItem("cartProduct", cartJSON);
+    localStorage.setItem("cart", cartProduct.length);
+
+displayCartNum();
+
+   
+  });
+});
+
+function displayCartNum() {
+  const cartNum = localStorage.getItem("cart") || "0";
+  const cartDom = document.querySelector('.number')
+  console.log(cartNum)
+  if (cartDom) {
+    cartDom.innerHTML= cartNum
+  }
+}
+displayCartNum()
